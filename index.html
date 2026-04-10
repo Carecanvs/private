@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desde 23 de Maio | Nosso Capítulo</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+        ============================================ */
+        :root {
+            --bg-deep: #0F0D0E;
+            --bg-card: #1A1617;
+            --bg-elevated: #262022;
+            --fg-primary: #FAF6F4;
+            --fg-secondary: #D4CBC5;
+            --fg-muted: #8A8280;
+            --accent-ruby: #9B2335;
+            --accent-ruby-dark: #6B1622;
+            --accent-pearl: #F8F0EB;
+            --accent-rose-gold: #B76E79;
+            --accent-soft: #C9A0A8;
+            --border-subtle: rgba(155, 35, 53, 0.2);
+            --glow-ruby: rgba(155, 35, 53, 0.25);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-deep);
+            color: var(--fg-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        /* ============================================
+           TYPOGRAPHY
+        ============================================ */
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+        
+        /* ============================================
+           CUSTOM SCROLLBAR
+        ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-ruby);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-rose-gold);
+        }
+        
+        /* ============================================
+           LAYOUT UTILITIES
+        ============================================ */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+        }
+        
+        section {
+            position: relative;
+            padding: clamp(4rem, 12vh, 8rem) 0;
+        }
+        
+        /* ============================================
+           IMAGE PROFESSIONAL STYLING (NOVO)
+        ============================================ */
+        .photo-card {
+            position: relative;
+            width: 100%;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(155, 35, 53, 0.2);
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 4 / 3; /* Proporção padrão para timeline */
+        }
+
+        /* Estilo específico para foto do Hero (Redonda) */
+        .hero-photo-wrapper {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-photo-wrapper .photo-card {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-ruby);
+            box-shadow: 0 0 25px var(--glow-ruby);
+        }
+
+        .hero-photo-wrapper .photo-card img {
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+        }
+
+        /* Estilo para foto da seção Resiliência */
+        .resilience-photo-wrapper {
+            margin-bottom: 2.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 100% 80% at 50% -20%, var(--accent-ruby) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 90%, var(--accent-rose-gold) 0%, transparent 40%),
+                var(--bg-deep);
+            opacity: 0.35;
+        }
+        
+        .hero-noise {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            padding: 0 1rem;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(155, 35, 53, 0.15);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-soft);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-ruby);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        .hero-title {
+            font-size: clamp(2.25rem, 7vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--fg-primary);
+        }
+        
+        .hero-title span {
+            display: block;
+            color: var(--accent-soft);
+            font-style: italic;
+            margin-top: 0.25rem;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            color: var(--fg-secondary);
+            font-weight: 300;
+            max-width: 480px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent-ruby-dark), var(--accent-ruby));
+            border: none;
+            border-radius: 50px;
+            color: var(--fg-primary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 24px var(--glow-ruby);
+        }
+        
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px var(--glow-ruby), 0 0 0 1px var(--accent-ruby);
+        }
+        
+        .hero-cta svg {
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-cta:hover svg {
+            transform: translateX(4px);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--fg-muted);
+            font-size: 0.625rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+        
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--accent-soft), transparent);
+            animation: scroll-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes scroll-pulse {
+            0%, 100% { opacity: 0.3; height: 50px; }
+            50% { opacity: 1; height: 60px; }
+        }
+        
+        /* ============================================
+           JOURNEY SECTION
+        ============================================ */
+        .journey {
+            background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-card) 50%, var(--bg-deep) 100%);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(3rem, 10vh, 5rem);
+        }
+        
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--accent-soft);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: clamp(1.75rem, 5vw, 2.75rem);
+            color: var(--fg-primary);
+        }
+        
+        /* ============================================
+           TIMELINE
+        ============================================ */
+        .timeline {
+            position: relative;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                var(--accent-ruby) 5%,
+                var(--accent-soft) 50%,
+                var(--accent-ruby) 95%,
+                transparent
+            );
+        }
+        
+        @media (min-width: 768px) {
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            padding-bottom: clamp(3rem, 10vh, 5rem);
+        }
+        
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .timeline-item {
+                padding-left: 0;
+                padding-right: 0;
+                width: 50%;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                margin-left: auto;
+                padding-left: 50px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                padding-right: 50px;
+                text-align: right;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content {
+                align-items: flex-end;
+            }
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 12px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background: var(--bg-deep);
+            border: 2px solid var(--accent-soft);
+            border-radius: 50%;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (min-width: 768px) {
+            .timeline-marker {
+                left: auto;
+                right: -9px;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-marker {
+                right: auto;
+                left: -9px;
+            }
+        }
+        
+        .timeline-marker-inner {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-ruby);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline-item:hover .timeline-marker-inner {
+            transform: scale(1.4);
+        }
+        
+        .timeline-content {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .timeline-date {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent-rose-gold);
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .timeline-title {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: var(--fg-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .timeline-text {
+            color: var(--fg-secondary);
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        .timeline-text em {
+            color: var(--accent-soft);
+            font-style: italic;
+        }
+        
+        /* Heart Beat Animation */
+        .heart-beat {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(155, 35, 53, 0.1);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent-soft);
+        }
+        
+        .heart-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-ruby);
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+        
+        /* ============================================
+           RESILIENCE SECTION
+        ============================================ */
+        .resilience {
+            background: var(--bg-card);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resilience-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 60% at 20% 20%, var(--accent-ruby) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 80% at 80% 80%, var(--accent-rose-gold) 0%, transparent 50%);
+            opacity: 0.08;
+        }
+        
+        .resilience-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .resilience-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 2rem;
+            color: var(--accent-ruby);
+            opacity: 0.6;
+        }
+        
+        .resilience-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--fg-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .resilience-text {
+            color: var(--fg-secondary);
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resilience-text:last-of-type {
+            margin-bottom: 0;
+        }
+        
+        .resilience-highlight {
+            color: var(--accent-soft);
+            font-style: italic;
+        }
+        
+        /* ============================================
+           COUNTER SECTION
+        ============================================ */
+        .counter-section {
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .counter-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 100% 80% at 50% 100%, var(--accent-ruby) 0%, transparent 50%);
+            opacity: 0.1;
+        }
+        
+        .counter-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .counter-label {
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            color: var(--fg-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+        
+        .counter-milestone {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(155, 35, 53, 0.15);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-soft);
+            margin-bottom: 2rem;
+        }
+        
+        .counter-grid {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 4vw, 2rem);
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .counter-item {
+            min-width: 70px;
+            padding: 1rem;
+        }
+        
+        .counter-value {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 400;
+            color: var(--accent-soft);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .counter-unit {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--fg-muted);
+        }
+        
+        .counter-message {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-style: italic;
+            color: var(--fg-secondary);
+            margin-top: 2rem;
+        }
+        
+        .counter-hearts {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .counter-hearts svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-ruby);
+            opacity: 0.6;
+        }
+        
+        .counter-hearts svg:nth-child(2) {
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+        
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            padding: clamp(2rem, 5vh, 3rem) 0;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+        
+        .footer-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--fg-secondary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .footer-date {
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--accent-rose-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-credit {
+            font-size: 0.7rem;
+            color: var(--fg-muted);
+            letter-spacing: 0.05em;
+        }
+        
+        /* ============================================
+           RESPONSIVE ADJUSTMENTS
+        ============================================ */
+        @media (max-width: 767px) {
+            .timeline-item {
+                padding-left: 50px;
+            }
+            
+            .timeline-marker {
+                left: 11px;
+            }
+        }
+        
+        /* ============================================
+           REDUCED MOTION
+        ============================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .scroll-line,
+            .hero-badge-dot,
+            .heart-icon {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-noise"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down" data-aos-duration="600">
+                <span class="hero-badge-dot"></span>
+                <span>Um ano de amor</span>
+            </div>
+            
+            <h1 class="hero-title font-display" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                Desde 23 de Maio
+                <span>O nosso melhor capítulo</span>
+            </h1>
+            
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                Uma história que começou com um olhar e se transformou na mais bela jornada de amor e cumplicidade.
+            </p>
+            
+            <button class="hero-cta" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300" onclick="scrollToSection('timeline')">
+                <span>Nossa Jornada</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+
+            <!-- IMAGEM 1: Foto Principal do Casal (Hero) -->
+            <div class="hero-photo-wrapper" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500">
+                <figure class="photo-card">
+                    <img src="img5.png" alt="Foto do casal no início">
+                </figure>
+            </div>
+            
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Deslize</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+    
+    <!-- ===========================================
+         JOURNEY / TIMELINE 
+    =========================================== -->
+    <section class="journey" id="timeline">
+        <div class="container">
+            <header class="section-header">
+                <p class="section-label" data-aos="fade-up" data-aos-duration="600">Nossa história</p>
+                <h2 class="section-title font-display" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">O Caminho Até Aqui</h2>
+            </header>
+            
+            <div class="timeline">
+                <!-- Agosto 2023 -->
+                <article class="timeline-item" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+                    <div class="timeline-marker">
+                        <div class="timeline-marker-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <p class="timeline-date">Agosto 2023</p>
+                        <h3 class="timeline-title font-display">Quando meus olhos te escolheram</h3>
+                        <p class="timeline-text">
+                            Foi ali, sem eu esperar, que algo mudou. Um olhar, um sorriso, e de repente eu sabia que 
+                            <em>você era especial</em>. Aquele momento guardo comigo como o início de tudo, 
+                            mesmo sem saber o que viria pela frente.
+                        </p>
+                        <!-- IMAGEM 2: Timeline Agosto -->
+                        <figure class="photo-card" data-aos="fade-up" data-aos-delay="300">
+                            <img src="img1.png" alt="Momento de Agosto de 2023">
+                        </figure>
+                    </div>
+                </article>
+                
+                <!-- Fevereiro -->
+                <article class="timeline-item" data-aos="fade-right" data-aos-duration="800" data-aos-delay="300">
+                    <div class="timeline-marker">
+                        <div class="timeline-marker-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <p class="timeline-date">Fevereiro</p>
+                        <h3 class="timeline-title font-display">O dia em que o coração falou mais alto</h3>
+                        <p class="timeline-text">
+                            As mãos tremiam, as palavras hesitavam... mas o que eu sentia era maior que qualquer medo. 
+                            <em>Com o coração acelerado</em>, eu finalmente disse o que você merecia ouvir: 
+                            que eu gostava muito de você. Foi o dia mais nervoso e mais feliz da minha vida.
+                        </p>
+                        
+                        <!-- IMAGEM 3: Timeline Fevereiro -->
+                        <figure class="photo-card" data-aos="fade-up" data-aos-delay="400">
+                            <img src="img2.png" alt="Momento especial de Fevereiro">
+                        </figure>
+
+                        <div class="heart-beat">
+                            <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <span>Coragem para sempre</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- 23 de Maio -->
+                <article class="timeline-item" data-aos="fade-right" data-aos-duration="800" data-aos-delay="400">
+                    <div class="timeline-marker">
+                        <div class="timeline-marker-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <p class="timeline-date">23 de Maio</p>
+                        <h3 class="timeline-title font-display">O início oficial da nossa eternidade</h3>
+                        <p class="timeline-text">
+                            Um sim que mudou tudo. O dia em que passamos de dois corações apaixonados para 
+                            <em>uma única história</em>. Desde então, cada momento ao seu lado é um presente que eu agradeço todos os dias.
+                        </p>
+                        <!-- IMAGEM 4: Timeline Maio -->
+                        <figure class="photo-card" data-aos="fade-up" data-aos-delay="500">
+                            <img src="img4.png" alt="Dia 23 de Maio, início do namoro">
+                        </figure>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================
+         RESILIENCE SECTION
+    ============================================ -->
+    <section class="resilience" id="resiliencia">
+        <div class="resilience-bg"></div>
+        <div class="container">
+            <div class="resilience-content" data-aos="fade-up" data-aos-duration="1000">
+                
+                <!-- IMAGEM 5: Resiliência -->
+                <div class="resilience-photo-wrapper" data-aos="zoom-in" data-aos-delay="200">
+                    <figure class="photo-card">
+                        <img src="img6.png" alt="Casal superando desafios">
+                    </figure>
+                </div>
+
+                <svg class="resilience-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                
+                <h2 class="resilience-title font-display">Sobre dias difíceis e bons</h2>
+                
+                <p class="resilience-text">
+                    A verdade é que nem todos os dias foram fáceis. Tivemos nossos momentos de incerteza, 
+                    de distância, de dúvidas que testaram o que construíamos. 
+                    <span class="resilience-highlight">Mas cada tempestade que enfrentamos juntos Deus nos uniu e serviu para fortalecer </span>
+                </p>
+                
+                <p class="resilience-text">
+                    Os dias bons nos deram sorrisos inesquecíveis. Os dias difíceis nos ensinaram que 
+                    <span class="resilience-highlight">o amor verdadeiro não desiste — ele insiste, resiste, e permanece</span>. 
+                    E é essa combinação que nos trouxe até aqui, mais fortes e mais certos do que nunca.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================
+         COUNTER SECTION
+    ============================================ -->
+    <section class="counter-section" id="contador">
+        <div class="counter-bg"></div>
+        <div class="container">
+            <div class="counter-wrapper">
+                <p class="counter-label" data-aos="fade-up" data-aos-duration="600">
+                    Estamos juntos há
+                </p>
+                
+                <div class="counter-milestone" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    <span>1 ano juntos</span>
+                </div>
+                
+                <div class="counter-grid" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="counter-item">
+                        <div class="counter-value font-display" id="days">0</div>
+                        <div class="counter-unit">Dias</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-value font-display" id="hours">00</div>
+                        <div class="counter-unit">Horas</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-value font-display" id="minutes">00</div>
+                        <div class="counter-unit">Minutos</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-value font-display" id="seconds">00</div>
+                        <div class="counter-unit">Segundos</div>
+                    </div>
+                </div>
+                
+                <p class="counter-message font-display" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    E cada segundo valeu a pena.
+                </p>
+                
+                <div class="counter-hearts" data-aos="fade-up" data-aos-duration="322" data-aos-delay="400">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <svg viewBox="0 0 25 25" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-quote font-display" data-aos="fade-up" data-aos-duration="800">
+                "E mesmo depois de tudo, eu ainda escolheria você. Todos os dias."
+            </p>
+            <p class="footer-date" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                23 de Maio de 2026 — Para sempre
+            </p>
+            <p class="footer-credit" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                Feito com amor assinado: Panda
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         SCRIPTS
+    ============================================ -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        // Data de início do namoro: 23 de Maio de 2025
+        const START_DATE = new Date('2025-05-23T00:00:00');
+        
+        // ============================================
+        // INITIALIZE AOS
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-out-cubic',
+                once: true,
+                offset: 60,
+                disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? true : false
+            });
+        });
+        
+        // ============================================
+        // SMOOTH SCROLL
+        // ============================================
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+        
+        // ============================================
+        // COUNTER - Tempo juntos
+        // ============================================
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - START_DATE;
+            
+            // Garantir valores positivos
+            const totalSeconds = Math.max(0, Math.floor(diff / 1000));
+            const totalMinutes = Math.max(0, Math.floor(totalSeconds / 60));
+            const totalHours = Math.max(0, Math.floor(totalMinutes / 60));
+            const days = Math.max(0, Math.floor(totalHours / 24));
+            
+            const hours = totalHours % 24;
+            const minutes = totalMinutes % 60;
+            const seconds = totalSeconds % 60;
+            
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            
+            if (daysEl) daysEl.textContent = days;
+            if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // ============================================
+        // MILESTONE CHECK - Checagem para 1 ano
+        // ============================================
+        function checkMilestone() {
+            const now = new Date();
+            const oneYearDate = new Date('2025-05-23T00:00:00');
+            const diffToYear = oneYearDate - now;
+            
+            const milestoneEl = document.querySelector('.counter-milestone span');
+            
+            if (diffToYear <= 0) {
+                // Já passou 1 ano
+                if (milestoneEl) milestoneEl.textContent = '1 ano juntos!';
+            } else {
+                // Ainda não completou 1 ano
+                const daysRemaining = Math.ceil(diffToYear / (1000 * 60 * 60 * 24));
+                if (milestoneEl && daysRemaining > 0 && daysRemaining <= 30) {
+                    milestoneEl.textContent = `${daysRemaining} dias para 1 ano!`;
+                } else if (milestoneEl) {
+                    milestoneEl.textContent = 'Quase 1 ano juntos';
+                }
+            }
+        }
+        
+        // ============================================
+        // INITIALIZE
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCounter();
+            checkMilestone();
+            
+            // Atualizar contador a cada segundo
+            setInterval(updateCounter, 1000);
+            
+            // Checar milestone a cada minuto
+            setInterval(checkMilestone, 60000);
+        });
+    </script>
+</body>
+</html>
+```
